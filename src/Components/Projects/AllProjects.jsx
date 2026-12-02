@@ -58,6 +58,14 @@ export default function AllProjects() {
     }
   };
 
+  const handleCardKeyDown = (e, project) => {
+    if (e.target !== e.currentTarget) return;
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      handleSelectProject(project);
+    }
+  };
+
   const gallery =
     selectedProject?.screenshots && selectedProject.screenshots.length > 0
       ? [selectedProject.img, ...selectedProject.screenshots]
@@ -234,6 +242,9 @@ export default function AllProjects() {
                   key={project.id}
                   className={`project-card ${isSelected ? 'is-selected' : ''}`}
                   onClick={() => handleSelectProject(project)}
+                  onKeyDown={(e) => handleCardKeyDown(e, project)}
+                  role="button"
+                  tabIndex={0}
                 >
                   <div className="project-image-wrapper">
                     <img

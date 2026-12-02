@@ -1,13 +1,19 @@
+#education-section {
+    padding: 0 var(--padding);
+}
+
 .education-grid {
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
-    gap: 24px;
-    margin-top: 48px;
+    gap: var(--card-gap);
+    max-width: var(--content-max);
+    margin: var(--head-gap) auto 0;
 }
 
 .education-card {
-    flex: 0 1 350px;
+    flex: 1 1 17.5rem;
+    max-width: 24.5rem;
     background: linear-gradient(145deg, #27234B 0%, #1E1B3A 55%, #151229 100%);    
     border-radius: 16px;
     padding: 36px 28px;
@@ -145,32 +151,14 @@
     color: #FFFFFF;
 }
 
-/* Tablet */
 @media (max-width: 1024px) {
-    .education-grid {
-        gap: 20px;
-        margin-top: 36px;
-        padding: 0 20px;
-    }
-
     .education-card {
-        flex: 1 1 calc(50% - 20px);
-        max-width: 420px;
         padding: 30px 24px;
     }
 }
 
-/* Duży telefon / mały tablet */
 @media (max-width: 768px) {
-    .education-grid {
-        gap: 16px;
-        margin-top: 28px;
-        padding: 0 16px;
-    }
-
     .education-card {
-        flex: 1 1 100%;
-        max-width: 500px;
         padding: 26px 20px;
     }
 
@@ -199,14 +187,7 @@
     }
 }
 
-/* Mały telefon */
 @media (max-width: 480px) {
-    .education-grid {
-        gap: 14px;
-        margin-top: 24px;
-        padding: 0 12px;
-    }
-
     .education-card {
         padding: 22px 16px;
         border-radius: 14px;
@@ -232,5 +213,11 @@
     .education-desc {
         font-size: 0.85rem;
         line-height: 1.5;
+    }
+}
+
+@media (hover: none) {
+    .education-card:hover {
+        transform: none;
     }
 }

@@ -2,7 +2,6 @@ header{
     display: flex;
     flex-direction: column;
     align-items: center;
-    /* padding: 0 16px; */
     text-align: center;
 }
 
@@ -29,7 +28,8 @@ header h4
     background-clip: text;
     -webkit-text-fill-color: transparent;
     color: transparent;
-    letter-spacing: 5px;
+    letter-spacing: clamp(2px, 0.8vw + 1px, 5px);
+    overflow-wrap: anywhere;
     text-transform: uppercase;
     font-size: clamp(10px, 2vw, 12px);
 }
@@ -41,10 +41,4 @@ header h4
     margin-top: 15px;
     background: linear-gradient(90deg, transparent, rgba(226, 85, 255, 0.9), transparent);
     box-shadow: 0 0 10px rgba(199, 42, 254, 1);
-}
-
-@media (max-width: 520px) {
-    header {
-        margin: 3em 0;
-    }
 }

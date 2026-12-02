@@ -1,6 +1,6 @@
 import React from 'react';
 import { useNavigate } from 'react-router-dom';
-import { FaGithub, FaArrowRight } from 'react-icons/fa';
+import { FaArrowRight } from 'react-icons/fa';
 import Header from '../Header/Header';
 import { ProjectsData } from './ProjectsData';
 import './Projects.css';
@@ -19,53 +19,12 @@ export default function Projects() {
     navigate('/projects');
   };
 
-  const renderGithubButtons = (project) => {
-    const stopPropagation = (e) => e.stopPropagation();
-
-    if (project.github) {
-      return (
-        <a
-          href={project.github}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="project-link-btn"
-          title="Repozytorium GitHub"
-          onClick={stopPropagation}
-        >
-          <FaGithub />
-          <span>GitHub</span>
-        </a>
-      );
+  const handleCardKeyDown = (e, project) => {
+    if (e.target !== e.currentTarget) return;
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      handleOpenProject(project);
     }
-
-    return (
-      <div className="project-multi-links" onClick={stopPropagation}>
-        {project.githubFrontend && (
-          <a
-            href={project.githubFrontend}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="project-link-btn"
-            title="Frontend na GitHub"
-          >
-            <FaGithub />
-            <span>Frontend</span>
-          </a>
-        )}
-        {project.githubBackend && (
-          <a
-            href={project.githubBackend}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="project-link-btn"
-            title="Backend na GitHub"
-          >
-            <FaGithub />
-            <span>Backend</span>
-          </a>
-        )}
-      </div>
-    );
   };
 
   return (
@@ -83,6 +42,9 @@ export default function Projects() {
                 key={project.id}
                 className="project-card"
                 onClick={() => handleOpenProject(project)}
+                onKeyDown={(e) => handleCardKeyDown(e, project)}
+                role="button"
+                tabIndex={0}
               >
                 <div className="project-image-wrapper">
                   <img
@@ -109,8 +71,6 @@ export default function Projects() {
                       </span>
                     )}
                   </div>
-
-                  {/* <div className="project-footer">{renderGithubButtons(project)}</div> */}
                 </div>
               </article>
             );

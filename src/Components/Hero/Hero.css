@@ -1,5 +1,7 @@
 #hero-section {
-    min-height: 100vh;
+    min-height: min(100vh, 56rem);
+    min-height: min(100svh, 56rem);
+    padding-inline: var(--padding);
     position: relative;
     display: flex;
     align-items: center;
@@ -7,20 +9,21 @@
 
 #hero-section .container {
     display: flex;
-    min-height: 100vh;
+    min-height: min(100vh, 56rem);
+    min-height: min(100svh, 56rem);
     width: 100%;
+    max-width: var(--content-max);
+    margin-inline: auto;
     gap: 50px;
     position: relative;
 }
-
-/* ================================ LEFT ===========================*/
 
 #hero-section .left-section {
     width: 50%;
     display: flex;
     flex-direction: column;
     justify-content: center;
-    padding: 80px 0 48px var(--padding);
+    padding: 80px 0 48px 0;
     z-index: 3;
 }
 
@@ -37,7 +40,7 @@
 }
 
 .left-section h1 {
-    font-size: 4.2rem;
+    font-size: clamp(2.2rem, 1.4rem + 3.2vw, 4.2rem);
     font-weight: 800;
     line-height: 1.12;
     letter-spacing: -1px;
@@ -63,6 +66,7 @@
 .left-section .buttons
 {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     gap: 12px;
 }
@@ -112,8 +116,6 @@
     box-shadow: 0 8px 22px rgba(96, 165, 250, 0.2);
 }
 
-/* ================================ SOCIAL MEDIA ===========================*/
-
 .social-media {
     margin-top: 56px;
     display: flex;
@@ -160,12 +162,11 @@
     box-shadow: 0 0 16px rgba(96, 165, 250, 0.28);
 }
 
-/* ================================ RIGHT ===========================*/
-
 #hero-section .right-section {
     width: 50%;
     position: relative;
-    min-height: 100vh;
+    min-height: min(100vh, 56rem);
+    min-height: min(100svh, 56rem);
 }
 
 .right-section .image {
@@ -186,8 +187,6 @@
     pointer-events: none;
     z-index: 0;
 }
-
-/*========================rings=================*/
 
 .right-section .ring1 {
     position: absolute;
@@ -241,8 +240,6 @@
         box-shadow: 0 0 90px rgba(199, 42, 254, 0.22), inset 0 0 65px rgba(199, 42, 254, 0.15);
     }
 }
-
-/*============== CARD =================*/
 
 .card-wrapper {
     position: absolute;
@@ -394,13 +391,7 @@
     100% { transform: translate3d(0, 0, 0) rotateX(3deg) rotateY(14deg) rotateZ(-1deg); }
 }
 
-/* ================================ RESPONSIVE ===========================*/
-
 @media (max-width: 1280px) {
-    .left-section h1 {
-        font-size: 3.4rem;
-    }
-
     .right-section .ring1 {
         width: 430px;
         height: 430px;
@@ -441,11 +432,7 @@
         width: 100%;
         align-items: center;
         text-align: center;
-        padding: 100px 24px 20px 24px;
-    }
-
-    .left-section h1 {
-        font-size: 3rem;
+        padding: 100px 0 20px 0;
     }
 
     .left-section p {
@@ -487,11 +474,7 @@
 
 @media (max-width: 600px) {
     #hero-section .left-section {
-        padding: 85px 16px 10px 16px;
-    }
-
-    .left-section h1 {
-        font-size: 2.3rem;
+        padding: 85px 0 10px 0;
     }
 
     .left-section p {
@@ -581,5 +564,20 @@
         line-height: 1.25;
         gap: 4px;
         row-gap: 1px;
+    }
+}
+
+@media (hover: none) {
+    .left-section .buttons button.first:hover,
+    .left-section .buttons button.second:hover,
+    .social-media ul li a:hover {
+        transform: none;
+    }
+}
+
+@media (pointer: coarse) {
+    .social-media ul li a {
+        width: 44px;
+        height: 44px;
     }
 }

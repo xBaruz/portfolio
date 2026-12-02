@@ -9,6 +9,10 @@ import AllProjects from "./Components/Projects/AllProjects";
 import Contact from "./Components/Contact/Contact";
 import Footer from "./Components/Footer/Footer";
 import { scrollToSection } from './utils/scrollToSection';
+import RevealOnScroll from './utils/RevealOnScroll';
+
+const BACKGROUND_TOGGLE_IGNORE =
+  'a, button, input, textarea, select, label, img, svg, video, canvas, h1, h2, h3, h4, h5, h6, p, span, strong, em, ul, ol, li, article, form, footer, .scroll-more, .card-wrapper, .tech-node, .main-node, .selected-gallery-main, .selected-gallery-thumbs, .education-card, .border-line';
 
 function HomePage() {
   const location = useLocation();
@@ -26,7 +30,7 @@ function HomePage() {
       document.querySelector("#education-section"),
       document.querySelector("#skills-section"),
       document.querySelector("#projects"),
-      document.querySelector("#contact-section"),
+      document.querySelector("#contact"),
       document.querySelector(".footer")
     ].filter(Boolean);
 
@@ -84,8 +88,25 @@ function HomePage() {
 }
 
 function App() {
+  useEffect(() => {
+    const root = document.documentElement;
+
+    const handleBackgroundClick = (e) => {
+      if (e.detail > 1) return;
+      const selection = window.getSelection();
+      if (selection && selection.toString()) return;
+      if (!(e.target instanceof Element)) return;
+      if (e.target.closest(BACKGROUND_TOGGLE_IGNORE)) return;
+      root.classList.toggle('bg-light');
+    };
+
+    document.addEventListener('click', handleBackgroundClick);
+    return () => document.removeEventListener('click', handleBackgroundClick);
+  }, []);
+
   return (
-    <BrowserRouter basename="/portfolio">      
+    <BrowserRouter basename="/portfolio">
+      <RevealOnScroll />
       <Routes>
         <Route path="/" element={<HomePage />} />
         <Route path="/projects" element={<AllProjects />} />

@@ -1,9 +1,25 @@
-import React from "react";
+import React, { useState, useEffect } from "react";
 import "./Footer.css";
-import { FaEnvelope, FaGithub, FaLinkedin, FaArrowUp } from "react-icons/fa";
+import { FaEnvelope, FaGithub, FaLinkedin, FaArrowUp, FaAdjust } from "react-icons/fa";
 
 const Footer = () => {
     const currentYear = new Date().getFullYear();
+    const [isLight, setIsLight] = useState(() =>
+        document.documentElement.classList.contains("bg-light")
+    );
+
+    useEffect(() => {
+        const root = document.documentElement;
+        const observer = new MutationObserver(() => {
+            setIsLight(root.classList.contains("bg-light"));
+        });
+        observer.observe(root, { attributes: true, attributeFilter: ["class"] });
+        return () => observer.disconnect();
+    }, []);
+
+    const toggleBackground = () => {
+        document.documentElement.classList.toggle("bg-light");
+    };
 
     const scrollToTop = () => {
         window.scrollTo({
@@ -16,7 +32,7 @@ const Footer = () => {
         <footer className="footer">
             <div className="footer-container">
                 <div className="footer-top">
-                    <h2 className="footer-logo">Barłomiej Mazurkiewicz</h2>
+                    <h2 className="footer-logo">Bartłomiej Mazurkiewicz</h2>
                     <div className="footer-socials">
                         <a
                             href="mailto:mazurek321.93@wp.pl"
@@ -35,7 +51,7 @@ const Footer = () => {
                             <FaGithub aria-hidden="true" />
                         </a>
                         <a
-                            href="https://www.linkedin.com/"
+                            href="https://linkedin.com/in/xbaruz"
                             target="_blank"
                             rel="noopener noreferrer"
                             className="footer-icon-btn"
@@ -50,16 +66,35 @@ const Footer = () => {
 
                 <div className="footer-bottom">
                     <p className="footer-copyright">
-                        &copy; {currentYear} Barłomiej Mazurkiewicz
+                        &copy; {currentYear} Bartłomiej Mazurkiewicz
                     </p>
-                    <button
-                        type="button"
-                        onClick={scrollToTop}
-                        className="footer-scroll-top"
-                        aria-label="Przewiń do góry"
-                    >
-                        <FaArrowUp aria-hidden="true" />
-                    </button>
+                    <div className="footer-actions">
+                        <button
+                            type="button"
+                            onClick={toggleBackground}
+                            className="footer-bg-toggle"
+                            aria-label="Zmień jasność tła"
+                            aria-pressed={isLight}
+                            aria-describedby="footer-bg-tooltip"
+                        >
+                            <FaAdjust aria-hidden="true" />
+                            <span
+                                id="footer-bg-tooltip"
+                                role="tooltip"
+                                className="footer-tooltip"
+                            >
+                                Zmień jasność tła. Możesz to zrobić też, klikając w tło strony.
+                            </span>
+                        </button>
+                        <button
+                            type="button"
+                            onClick={scrollToTop}
+                            className="footer-scroll-top"
+                            aria-label="Przewiń do góry"
+                        >
+                            <FaArrowUp aria-hidden="true" />
+                        </button>
+                    </div>
                 </div>
             </div>
         </footer>

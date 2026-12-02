@@ -1,7 +1,7 @@
 .scroll-more {
     position: fixed;
-    bottom: 35px;
-    right: 50px;
+    bottom: calc(35px + env(safe-area-inset-bottom, 0px));
+    right: clamp(16px, 3vw, 50px);
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -40,9 +40,14 @@
     color: rgba(230, 190, 255, 0.85);
 }
 
-
 @media (max-width: 768px) {
     .scroll-more{
+        display: none;
+    }
+}
+
+@media (max-height: 500px) {
+    .scroll-more {
         display: none;
     }
 }

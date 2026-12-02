@@ -64,7 +64,7 @@ const Hero = () => {
                 <div className="image">
                     <div className="ring1"></div>
                     <div className="ring2">
-                        <img src={img} alt="my image" />
+                        <img src={img} alt="Bartłomiej Mazurkiewicz" />
                     </div>
                     <Card/>
                 </div>

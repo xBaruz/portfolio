@@ -1,14 +1,15 @@
 footer
 {
-    margin-top: 5em;
-    padding: 3em 16px;
+    margin-top: var(--section-gap);
+    padding: 2.5rem var(--padding);
+    padding-bottom: calc(2.5rem + env(safe-area-inset-bottom, 0px));
     background: linear-gradient(145deg,#1E1B3A 55%, #151229 100%);
     position: relative;
     z-index: 12;
 }
 
 .footer-container {
-    max-width: 1300px;
+    max-width: var(--content-max);
     margin: 0 auto;
     display: flex;
     flex-direction: column;
@@ -75,7 +76,8 @@ footer
     color: #8d8b9d;
 }
 
-.footer-scroll-top {
+.footer-scroll-top,
+.footer-bg-toggle {
     width: 42px;
     height: 42px;
     display: flex;
@@ -90,7 +92,8 @@ footer
     transition: border-color 0.2s ease, background 0.2s ease, transform 0.2s ease;
 }
 
-.footer-scroll-top:hover {
+.footer-scroll-top:hover,
+.footer-bg-toggle:hover {
     border-color: rgba(180, 110, 255, 0.45);
     background: rgba(168, 85, 247, 0.15);
     transform: translateY(-2px);
@@ -102,4 +105,63 @@ footer
         align-items: flex-start;
         gap: 20px;
     }
+}
+
+@media (hover: none) {
+    .footer-icon-btn:hover,
+    .footer-scroll-top:hover,
+    .footer-bg-toggle:hover {
+        transform: none;
+    }
+}
+
+@media (pointer: coarse) {
+    .footer-icon-btn,
+    .footer-scroll-top,
+    .footer-bg-toggle {
+        width: 44px;
+        height: 44px;
+    }
+}
+
+.footer-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.footer-bg-toggle {
+    position: relative;
+}
+
+.footer-bg-toggle[aria-pressed="true"] {
+    border-color: rgba(180, 110, 255, 0.45);
+    background: rgba(168, 85, 247, 0.15);
+}
+
+.footer-tooltip {
+    position: absolute;
+    right: 0;
+    bottom: calc(100% + 10px);
+    width: max-content;
+    max-width: min(16rem, 80vw);
+    padding: 8px 12px;
+    border-radius: 8px;
+    background: rgba(18, 14, 36, 0.96);
+    border: 1px solid rgba(180, 110, 255, 0.35);
+    color: #e9d5ff;
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 1.45;
+    text-align: left;
+    pointer-events: none;
+    opacity: 0;
+    transform: translateY(4px);
+    transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.footer-bg-toggle:hover .footer-tooltip,
+.footer-bg-toggle:focus-visible .footer-tooltip {
+    opacity: 1;
+    transform: none;
 }
